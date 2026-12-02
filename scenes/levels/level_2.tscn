@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bcj3ucft42cha"]
+
+[ext_resource type="Script" uid="uid://oagkgxbkc72q" path="res://scripts/level.gd" id="1_g2h2n"]
+[ext_resource type="PackedScene" uid="uid://ct34gd8vwqabo" path="res://scenes/brick.tscn" id="2_ra442"]
+
+[node name="Level" type="Node2D" unique_id=726927607]
+script = ExtResource("1_g2h2n")
+
+[node name="Brick7" parent="." unique_id=1175300220 instance=ExtResource("2_ra442")]
+position = Vector2(66, -59)
+
+[node name="Brick8" parent="." unique_id=1196982831 instance=ExtResource("2_ra442")]
+position = Vector2(-59, -57)
+
+[node name="Brick9" parent="." unique_id=1005917472 instance=ExtResource("2_ra442")]
+position = Vector2(-61, 63)
+
+[node name="Brick2" parent="." unique_id=1982579903 instance=ExtResource("2_ra442")]
+position = Vector2(64, 65)
+
+[node name="Brick3" parent="." unique_id=856814081 instance=ExtResource("2_ra442")]
+position = Vector2(3, 119)
+
+[node name="Brick4" parent="." unique_id=577852468 instance=ExtResource("2_ra442")]
+position = Vector2(3, -109)
+
+[node name="Brick6" parent="." unique_id=338508754 instance=ExtResource("2_ra442")]
+position = Vector2(4, 1)

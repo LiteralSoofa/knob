@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dolncgafa2ryb"]
+
+[ext_resource type="Script" uid="uid://dwnivnqoivav5" path="res://scripts/balls/poison_ball.gd" id="1_7am77"]
+[ext_resource type="Texture2D" uid="uid://bw8oukd0i0v5k" path="res://assets/images/circle_32.png" id="2_gejmw"]
+[ext_resource type="Script" uid="uid://c8w7ip450ylue" path="res://addons/ya3/animators/2d_animators/scale_animator_2d.gd" id="3_nmqsf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uwrxv"]
+friction = 0.0
+rough = true
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_04qrn"]
+radius = 8.062258
+
+[node name="PoisonBall" type="RigidBody2D" unique_id=1771939902]
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_uwrxv")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_7am77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2052159965]
+shape = SubResource("CircleShape2D_04qrn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2007991030]
+self_modulate = Color(0, 0.43529412, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_gejmw")
+
+[node name="ScaleAnimator2D" type="Node" parent="Sprite2D" unique_id=332675309]
+script = ExtResource("3_nmqsf")
+scale_after = Vector2(0.5, 0.5)
+transition_type = 9
+ease_type = 1
+play_on_ready = true
+metadata/_custom_type_script = "uid://c8w7ip450ylue"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

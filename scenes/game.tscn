@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://yicge48108e0"]
+
+[ext_resource type="Script" uid="uid://jv5gempkmtvq" path="res://scripts/game.gd" id="1_iywne"]
+[ext_resource type="PackedScene" uid="uid://d0yro7c43kteh" path="res://scenes/wall.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://cqsquwkweu5g4" path="res://scenes/ui/shop.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://cj67sxly1dvpo" path="res://scenes/ui/parcel_ad.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://brtlxxi5wvsul" path="res://scenes/ui/splash_screen.tscn" id="5_p57ef"]
+
+[sub_resource type="GDScript" id="GDScript_lbhrr"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Game" type="Node2D" unique_id=1067878235]
+script = ExtResource("1_iywne")
+
+[node name="BackgroundCanvasLayer" type="CanvasLayer" parent="." unique_id=1348235507]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="BackgroundCanvasLayer" unique_id=1283363146]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(1, 1, 0.8980392, 1)
+
+[node name="Wall" parent="." unique_id=1489788203 instance=ExtResource("2_lnu2h")]
+position = Vector2(360, 520)
+scale = Vector2(0.85, 0.85)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=20888069]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1523115689]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=30748854]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/MarginContainer" unique_id=929999187]
+layout_mode = 2
+alignment = 2
+
+[node name="Label_Level" type="Label" parent="CanvasLayer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1772283600]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Level: 1"
+
+[node name="Label_Coins" type="Label" parent="CanvasLayer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=766338446]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Coins: 0"
+
+[node name="Spacer" type="Control" parent="CanvasLayer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=809714252]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Shop" parent="CanvasLayer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=517968236 instance=ExtResource("3_lbhrr")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AdSpacer" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=507247866]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.06
+
+[node name="FakeAd" parent="CanvasLayer" unique_id=1995635300 instance=ExtResource("5_iywne")]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_right = 0.5
+
+[node name="BallSpawnPoint" type="Node2D" parent="." unique_id=332057498]
+unique_name_in_owner = true
+position = Vector2(360, 260)
+
+[node name="BrickSpawnPoint" type="Node2D" parent="." unique_id=1454976249]
+unique_name_in_owner = true
+position = Vector2(360, 520)
+script = SubResource("GDScript_lbhrr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2040105734]
+offset = Vector2(360, 720)
+
+[node name="SplashScreen" parent="." unique_id=1883156547 instance=ExtResource("5_p57ef")]
+visible = false

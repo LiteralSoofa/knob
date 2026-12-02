@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://drcfnt834qbtu"]
+
+[ext_resource type="Script" uid="uid://blhbsc0ld0mbr" path="res://scripts/balls/explosion.gd" id="1_v5hjg"]
+[ext_resource type="Texture2D" uid="uid://7vh2ofr716x3" path="res://assets/images/circle_128.png" id="1_wmp2t"]
+[ext_resource type="Script" uid="uid://c8w7ip450ylue" path="res://addons/ya3/animators/2d_animators/scale_animator_2d.gd" id="2_v5hjg"]
+[ext_resource type="Script" uid="uid://bnmnobukq3clq" path="res://addons/ya3/animators/2d_animators/modulate_animator_2d.gd" id="3_iltco"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d7ruc"]
+radius = 15.384616
+
+[node name="Explosion" type="Area2D" unique_id=2072158231]
+modulate = Color(0.61406565, 0, 0, 1)
+scale = Vector2(1e-05, 1e-05)
+collision_mask = 2
+script = ExtResource("1_v5hjg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1234657136]
+shape = SubResource("CircleShape2D_d7ruc")
+
+[node name="Sprite2D_Explosion" type="Sprite2D" parent="." unique_id=917298209]
+self_modulate = Color(1, 1, 1, 0.5372549)
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("1_wmp2t")
+
+[node name="ScaleAnimator2D" type="Node" parent="." unique_id=91207632]
+unique_name_in_owner = true
+script = ExtResource("2_v5hjg")
+scale_after = Vector2(7, 7)
+duration = 0.3
+metadata/_custom_type_script = "uid://c8w7ip450ylue"
+
+[node name="ModulateAnimator2D" type="Node" parent="." unique_id=1606741407]
+unique_name_in_owner = true
+script = ExtResource("3_iltco")
+modulate_before = Color(0.61406565, 0, 0, 1)
+modulate_after = Color(1, 1, 1, 0)
+duration = 0.3
+metadata/_custom_type_script = "uid://bnmnobukq3clq"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ct34gd8vwqabo"]
+
+[ext_resource type="Script" uid="uid://dhj40tbq1vn6k" path="res://scripts/brick.gd" id="1_0w5h4"]
+[ext_resource type="Texture2D" uid="uid://bw8oukd0i0v5k" path="res://assets/images/circle_32.png" id="2_7mekc"]
+[ext_resource type="PackedScene" uid="uid://bhe1q7f2w4din" path="res://scenes/balls/poison.tscn" id="3_7mekc"]
+[ext_resource type="Texture2D" uid="uid://bovusw7h3jtia" path="res://assets/images/weak_effect.png" id="4_c34n8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uwrxv"]
+friction = 0.0
+rough = true
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_04qrn"]
+radius = 15.033297
+
+[node name="Brick" type="StaticBody2D" unique_id=1471921779]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_uwrxv")
+script = ExtResource("1_0w5h4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2052159965]
+shape = SubResource("CircleShape2D_04qrn")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2007991030]
+unique_name_in_owner = true
+self_modulate = Color(0.14954033, 0.14954033, 0.1495403, 1)
+position = Vector2(-2.3841858e-07, -2.3841858e-07)
+texture = ExtResource("2_7mekc")
+
+[node name="Poison" parent="." unique_id=1370365642 instance=ExtResource("3_7mekc")]
+unique_name_in_owner = true
+rotation = 2.429004
+scale = Vector2(0.25, 0.25)
+
+[node name="HPLabel" type="Label" parent="." unique_id=135492676]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.5
+offset_top = -14.0
+offset_right = 11.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WeakSprite" type="Sprite2D" parent="." unique_id=577565]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.20006004, 0.40559003, 0.53299975, 1)
+scale = Vector2(0.285, 0.285)
+texture = ExtResource("4_c34n8")

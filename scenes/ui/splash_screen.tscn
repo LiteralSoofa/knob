@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://brtlxxi5wvsul"]
+
+[ext_resource type="Script" uid="uid://c2jhwswc54sc4" path="res://scripts/ui/splash_screen.gd" id="1_m0ilf"]
+[ext_resource type="Texture2D" uid="uid://bbufskteb2tuv" path="res://assets/splash-screen/splash-after.png" id="1_yei5s"]
+
+[node name="SplashScreen" type="CanvasLayer" unique_id=49475768]
+script = ExtResource("1_m0ilf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1494319665]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=173008710]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yei5s")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=549272585]
+unique_name_in_owner = true

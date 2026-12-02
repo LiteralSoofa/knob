@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cj67sxly1dvpo"]
+
+[ext_resource type="Script" uid="uid://b0iobixarmg7g" path="res://scripts/ui/parcel_ad.gd" id="1_06oxj"]
+[ext_resource type="Texture2D" uid="uid://bc5tfyyw5mg44" path="res://assets/images/parcel-ad/frame_0.png" id="1_a8fi6"]
+[ext_resource type="Texture2D" uid="uid://c6648xmbtekfi" path="res://assets/images/parcel-ad/frame_1.png" id="2_06oxj"]
+
+[node name="ParcelAd" type="Control" unique_id=1995635300]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_06oxj")
+
+[node name="Frame0" type="TextureRect" parent="." unique_id=2022374867]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_a8fi6")
+
+[node name="Frame1" type="TextureRect" parent="." unique_id=211188730]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_06oxj")
+
+[node name="LinkButton" type="LinkButton" parent="." unique_id=1579176185]
+custom_minimum_size = Vector2(720, 120)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+underline = 2
+uri = "https://play.google.com/store/apps/details?id=com.literalsoofa.parcel"
+text_overrun_behavior = 1

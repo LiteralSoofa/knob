@@ -1,0 +1,62 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[admob]
+
+general/android/app_id="ca-app-pub-3152360879626574~2958902417"
+general/ios/enabled=false
+
+[application]
+
+config/name="Knob"
+run/main_scene="uid://yicge48108e0"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=2
+boot_splash/image="uid://mjsstdwj25mg"
+config/icon="uid://mji8ytlf4nf1"
+boot_splash/minimum_display_time=1000
+
+[autoload]
+
+Utils="*uid://bwaj1m3fyr4xt"
+Events="*uid://dnni7ctx8loe"
+SaveManager="*uid://cllc1kwkfwhgj"
+AdManager="*uid://u4j055pp5y3"
+AudioManager="*uid://csldhnuigxwr7"
+BallManager="*uid://cdpgpdp8g02n2"
+ShopManager="*uid://c6rcbnmksx08p"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1440
+window/size/window_width_override=720
+window/size/window_height_override=1440
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
+
+[physics]
+
+common/physics_ticks_per_second=120
+3d/physics_engine="Jolt Physics"
+2d/default_gravity=0.0
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

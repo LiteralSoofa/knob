@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bhe1q7f2w4din"]
+
+[ext_resource type="Texture2D" uid="uid://bvfoualwtl0f4" path="res://assets/images/poison_effect.png" id="1_mq063"]
+[ext_resource type="Script" uid="uid://b6n0n0cjllf6w" path="res://scripts/balls/poison.gd" id="1_tr1iu"]
+[ext_resource type="Script" uid="uid://cgg7pwvwfxdye" path="res://addons/ya3/animators/2d_animators/rotation_animator_2d.gd" id="3_1c1qg"]
+
+[node name="Poison" type="Sprite2D" unique_id=1370365642]
+self_modulate = Color(0.15294118, 0.4, 0.15294118, 0.5803922)
+texture = ExtResource("1_mq063")
+script = ExtResource("1_tr1iu")
+
+[node name="RotationAnimator2D" type="Node" parent="." unique_id=1118802076]
+unique_name_in_owner = true
+script = ExtResource("3_1c1qg")
+rotation_before = 360.0
+rotation_after = 0.0
+duration = 2.0
+loop = 1
+metadata/_custom_type_script = "uid://cgg7pwvwfxdye"
